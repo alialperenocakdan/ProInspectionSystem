@@ -1,0 +1,274 @@
+-- ========================================================
+-- 2. ADIM: ARAÇ YAPILANDIRMASI (Tip, Marka, Model)
+-- ========================================================
+
+-- A) KASA TİPLERİ
+INSERT INTO vehicle_type (type_name, description) VALUES 
+('Sedan', 'Standart 4 kapılı binek'),
+('Hatchback', 'Arka kapılı kısa kasa'),
+('SUV', 'Arazi ve şehir tipi yüksek araç'),
+('Station Wagon', 'Geniş bagajlı binek'),
+('Pick-up', 'Arkası açık kasalı yük ve yolcu taşıma aracı'),
+('Minivan', 'Yüksek tavanlı, geniş iç hacimli aile aracı'),
+('Coupe', 'Genellikle 2 kapılı spor görünümlü araç'),
+('Cabrio', 'Üstü açılabilen spor araç'),
+('Panelvan', 'Kapalı kasa ticari');
+
+-- B) MARKALAR
+INSERT INTO brand (brand_name) VALUES 
+('Toyota'), ('Renault'), ('Fiat'), ('Ford'), ('Volkswagen'), 
+('BMW'), ('Mercedes-Benz'), ('Honda'), ('Hyundai'), ('Peugeot'),
+('Opel'), ('Citroen'), ('Dacia'), ('Nissan'), ('Skoda');
+
+-- C) MODELLER (Dinamik SELECT ile Merge Edildi)
+-- FORD
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Ford'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), 'Focus', 'Benzin/Dizel', 5, 1850),
+((SELECT brand_id FROM brand WHERE brand_name='Ford'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), 'Mondeo', 'Dizel', 5, 2100),
+((SELECT brand_id FROM brand WHERE brand_name='Ford'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Pick-up'), 'Ranger', 'Dizel', 5, 3200),
+((SELECT brand_id FROM brand WHERE brand_name='Ford'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Minivan'), 'Transit Custom', 'Dizel', 9, 3000),
+((SELECT brand_id FROM brand WHERE brand_name='Ford'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'Kuga', 'Benzin', 5, 2200);
+
+-- TOYOTA
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Toyota'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), 'Corolla', 'Hibrit', 5, 1800),
+((SELECT brand_id FROM brand WHERE brand_name='Toyota'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), 'Yaris', 'Benzin', 5, 1500),
+((SELECT brand_id FROM brand WHERE brand_name='Toyota'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'RAV4', 'Hibrit', 5, 2300),
+((SELECT brand_id FROM brand WHERE brand_name='Toyota'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Pick-up'), 'Hilux', 'Dizel', 5, 2800);
+
+-- RENAULT
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Renault'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), 'Clio', 'Benzin', 5, 1600),
+((SELECT brand_id FROM brand WHERE brand_name='Renault'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), 'Megane', 'Dizel', 5, 1900),
+((SELECT brand_id FROM brand WHERE brand_name='Renault'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'Austral', 'Hibrit', 5, 2100);
+
+-- FIAT
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Fiat'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), 'Egea', 'Dizel', 5, 1800),
+((SELECT brand_id FROM brand WHERE brand_name='Fiat'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Minivan'), 'Doblo', 'Dizel', 5, 2400),
+((SELECT brand_id FROM brand WHERE brand_name='Fiat'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), '500', 'Elektrik', 4, 1400);
+
+-- VOLKSWAGEN
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Volkswagen'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), 'Golf', 'Benzin', 5, 1800),
+((SELECT brand_id FROM brand WHERE brand_name='Volkswagen'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), 'Passat', 'Dizel', 5, 2100),
+((SELECT brand_id FROM brand WHERE brand_name='Volkswagen'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'Tiguan', 'Dizel', 5, 2200);
+
+-- HONDA
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Honda'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), 'Civic', 'Benzin', 5, 1750),
+((SELECT brand_id FROM brand WHERE brand_name='Honda'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'CR-V', 'Hibrit', 5, 2200);
+
+-- MERCEDES-BENZ
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Mercedes-Benz'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), 'C-Serisi', 'Benzin/Hibrit', 5, 2100),
+((SELECT brand_id FROM brand WHERE brand_name='Mercedes-Benz'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), 'E-Serisi', 'Dizel', 5, 2300),
+((SELECT brand_id FROM brand WHERE brand_name='Mercedes-Benz'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'GLC', 'Dizel/Hibrit', 5, 2500),
+((SELECT brand_id FROM brand WHERE brand_name='Mercedes-Benz'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Panelvan'), 'Vito', 'Dizel', 9, 3100);
+
+-- NISSAN
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Nissan'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'Qashqai', 'Benzin/Hibrit', 5, 2000),
+((SELECT brand_id FROM brand WHERE brand_name='Nissan'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'X-Trail', 'Hibrit', 7, 2400),
+((SELECT brand_id FROM brand WHERE brand_name='Nissan'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'Juke', 'Benzin', 5, 1800),
+((SELECT brand_id FROM brand WHERE brand_name='Nissan'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Pick-up'), 'Navara', 'Dizel', 5, 3000);
+
+-- OPEL
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Opel'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), 'Astra', 'Benzin/Dizel', 5, 1900),
+((SELECT brand_id FROM brand WHERE brand_name='Opel'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), 'Corsa', 'Benzin/Elektrik', 5, 1600),
+((SELECT brand_id FROM brand WHERE brand_name='Opel'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'Mokka', 'Benzin/Elektrik', 5, 1800),
+((SELECT brand_id FROM brand WHERE brand_name='Opel'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Minivan'), 'Combo', 'Dizel', 5, 2200);
+
+-- PEUGEOT
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Peugeot'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), '3008', 'Dizel/Hibrit', 5, 2100),
+((SELECT brand_id FROM brand WHERE brand_name='Peugeot'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), '2008', 'Benzin/Elektrik', 5, 1800),
+((SELECT brand_id FROM brand WHERE brand_name='Peugeot'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), '208', 'Benzin', 5, 1600),
+((SELECT brand_id FROM brand WHERE brand_name='Peugeot'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), '508', 'Dizel', 5, 2000),
+((SELECT brand_id FROM brand WHERE brand_name='Peugeot'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Minivan'), 'Rifter', 'Dizel', 5, 2100);
+
+-- SKODA
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Skoda'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), 'Octavia', 'Benzin/Dizel', 5, 2000),
+((SELECT brand_id FROM brand WHERE brand_name='Skoda'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), 'Superb', 'Dizel', 5, 2200),
+((SELECT brand_id FROM brand WHERE brand_name='Skoda'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'Kodiaq', 'Dizel', 7, 2500),
+((SELECT brand_id FROM brand WHERE brand_name='Skoda'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), 'Fabia', 'Benzin', 5, 1600);
+
+-- BMW
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='BMW'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), '3 Serisi', 'Benzin/Dizel', 5, 2000),
+((SELECT brand_id FROM brand WHERE brand_name='BMW'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), '5 Serisi', 'Dizel/Hibrit', 5, 2250),
+((SELECT brand_id FROM brand WHERE brand_name='BMW'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'X5', 'Dizel', 5, 2600),
+((SELECT brand_id FROM brand WHERE brand_name='BMW'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Coupe'), 'M4', 'Benzin', 4, 1800);
+
+-- CITROEN
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Citroen'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), 'C3', 'Benzin', 5, 1500),
+((SELECT brand_id FROM brand WHERE brand_name='Citroen'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'C5 Aircross', 'Dizel/Hibrit', 5, 2100),
+((SELECT brand_id FROM brand WHERE brand_name='Citroen'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Panelvan'), 'Berlingo', 'Dizel', 5, 2200),
+((SELECT brand_id FROM brand WHERE brand_name='Citroen'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), 'C-Elysee', 'Dizel', 5, 1600);
+
+-- DACIA
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Dacia'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'Duster', 'Dizel/LPG', 5, 1900),
+((SELECT brand_id FROM brand WHERE brand_name='Dacia'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), 'Sandero Stepway', 'Benzin/LPG', 5, 1650),
+((SELECT brand_id FROM brand WHERE brand_name='Dacia'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Station Wagon'), 'Jogger', 'LPG/Hibrit', 7, 2000),
+((SELECT brand_id FROM brand WHERE brand_name='Dacia'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), 'Spring', 'Elektrik', 4, 1300);
+
+-- HYUNDAI
+INSERT INTO model (brand_id, vehicle_type_id, model_name, fuel_type, passenger_capacity, max_weight) VALUES
+((SELECT brand_id FROM brand WHERE brand_name='Hyundai'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'Tucson', 'Benzin/Hibrit', 5, 2200),
+((SELECT brand_id FROM brand WHERE brand_name='Hyundai'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Hatchback'), 'i20', 'Benzin', 5, 1550),
+((SELECT brand_id FROM brand WHERE brand_name='Hyundai'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='Sedan'), 'Elantra', 'Benzin', 5, 1850),
+((SELECT brand_id FROM brand WHERE brand_name='Hyundai'), (SELECT vehicle_type_id FROM vehicle_type WHERE type_name='SUV'), 'Kona', 'Elektrik/Hibrit', 5, 1950);
+
+-- ========================================================
+-- 3. ADIM: İSTASYONLAR
+-- ========================================================
+INSERT INTO inspection_station (station_name, city, address, phone_number, capacity_per_day) VALUES
+('Dudullu Muayene İstasyonu', 'İstanbul', 'Dudullu OSB Mah. 1. Cadde', '02161234567', 50),
+('Tüvtürk Orhanlı', 'İstanbul', 'Orhanlı Mah. Demokrasi Cad.', '02169876543', 60),
+('Maslak Muayene İstasyonu', 'İstanbul', 'Atatürk Oto Sanayi Sitesi 2. Kısım', '02123461234', 250),
+('Esenyurt Muayene İstasyonu', 'İstanbul', 'Fatih Oto Sanayi Sitesi', '02125905678', 300),
+('İvedik Muayene İstasyonu', 'Ankara', 'İvedik OSB 21. Cad.', '03123954411', 260),
+('Gaziemir Muayene İstasyonu', 'İzmir', 'Sarnıç Yolu Üzeri', '02322813322', 240);
+
+-- ========================================================
+-- 4. ADIM: PERSONELLER VE ROLLERİ
+-- ========================================================
+
+-- A) Personeller
+INSERT INTO personnel (first_name, last_name, hire_date, department, work_shift, salary, personnel_type) VALUES 
+('Ahmet', 'Yılmaz', CURRENT_DATE, 'Teknik Operasyon', '08:00-17:00', 45000, 'INSPECTOR'),
+('Ayşe', 'Demir', CURRENT_DATE, 'Teknik Operasyon', '08:00-17:00', 47000, 'INSPECTOR'),
+('Mehmet', 'Kaya', CURRENT_DATE, 'Teknik Operasyon', '08:00-17:00', 42000, 'INSPECTOR'),
+('Hakan', 'Çelik', '2021-03-01', 'Muayene', '08:00-17:00', 32000, 'INSPECTOR'),
+('Burcu', 'Kaya', '2023-08-15', 'Muayene', '08:00-17:00', 30500, 'INSPECTOR'),
+('Levent', 'Sönmez', '2020-01-10', 'Muayene', '16:00-00:00', 34000, 'INSPECTOR'),
+('Canan', 'Erkin', '2022-05-20', 'Muayene', '08:00-17:00', 31000, 'INSPECTOR'),
+('Murat', 'Vural', '2021-11-12', 'Muayene', '08:00-17:00', 33000, 'INSPECTOR'),
+('Mustafa', 'Yılmaz', '2023-05-10', 'Mekanik', '08:00-17:00', 28000, 'TECHNICIAN'),
+('Emre', 'Demir', '2024-01-15', 'Alt Takım', '08:00-17:00', 24000, 'TECHNICIAN'),
+('Selin', 'Öztürk', '2022-11-20', 'Elektrik', '16:00-00:00', 26500, 'TECHNICIAN'),
+('Ayşe', 'Yıldız', '2024-02-01', 'Danışma', '08:00-17:00', 22000, 'OFFICE');
+
+-- B) Müfettiş Detayları (Stamp Numbers)
+INSERT INTO inspector (personnel_id, stamp_number)
+SELECT personnel_id, 'TR-34-001' FROM personnel WHERE first_name='Ahmet' AND last_name='Yılmaz';
+INSERT INTO inspector (personnel_id, stamp_number)
+SELECT personnel_id, 'TR-34-002' FROM personnel WHERE first_name='Ayşe' AND last_name='Demir';
+INSERT INTO inspector (personnel_id, stamp_number)
+SELECT personnel_id, 'TR-34-003' FROM personnel WHERE first_name='Mehmet' AND last_name='Kaya';
+INSERT INTO inspector (personnel_id, stamp_number)
+SELECT personnel_id, 'TR-34-004' FROM personnel WHERE first_name='Hakan' AND last_name='Çelik';
+INSERT INTO inspector (personnel_id, stamp_number)
+SELECT personnel_id, 'TR-34-005' FROM personnel WHERE first_name='Burcu' AND last_name='Kaya';
+INSERT INTO inspector (personnel_id, stamp_number)
+SELECT personnel_id, 'TR-06-089' FROM personnel WHERE first_name='Levent' AND last_name='Sönmez';
+INSERT INTO inspector (personnel_id, stamp_number)
+SELECT personnel_id, 'TR-34-006' FROM personnel WHERE first_name='Canan' AND last_name='Erkin';
+INSERT INTO inspector (personnel_id, stamp_number)
+SELECT personnel_id, 'TR-35-001' FROM personnel WHERE first_name='Murat' AND last_name='Vural';
+
+-- C) Teknisyen Detayları
+INSERT INTO technician (personnel_id, expertise_area, experience_years, certification_level)
+SELECT personnel_id, 'Motor', 12, 'Master Tech' FROM personnel WHERE first_name='Mustafa' AND last_name='Yılmaz';
+INSERT INTO technician (personnel_id, expertise_area, experience_years, certification_level)
+SELECT personnel_id, 'Fren', 5, 'Level 2' FROM personnel WHERE first_name='Emre' AND last_name='Demir';
+INSERT INTO technician (personnel_id, expertise_area, experience_years, certification_level)
+SELECT personnel_id, 'Elektrik', 8, 'Level 3' FROM personnel WHERE first_name='Selin' AND last_name='Öztürk';
+
+-- ========================================================
+-- 5. ADIM: PERSONEL - İSTASYON ATAMASI
+-- ========================================================
+-- Dudullu: Ahmet, Ayşe
+INSERT INTO station_personnel (station_id, personnel_id)
+SELECT s.station_id, p.personnel_id FROM inspection_station s, personnel p
+WHERE s.station_name = 'Dudullu Muayene İstasyonu' AND p.first_name IN ('Ahmet', 'Ayşe');
+
+-- Orhanlı: Mehmet
+INSERT INTO station_personnel (station_id, personnel_id)
+SELECT s.station_id, p.personnel_id FROM inspection_station s, personnel p
+WHERE s.station_name = 'Tüvtürk Orhanlı' AND p.first_name = 'Mehmet';
+
+-- Maslak: Hakan, Mustafa
+INSERT INTO station_personnel (station_id, personnel_id)
+SELECT s.station_id, p.personnel_id FROM inspection_station s, personnel p
+WHERE s.station_name = 'Maslak Muayene İstasyonu' AND p.first_name IN ('Hakan', 'Mustafa');
+
+-- Esenyurt: Canan, Burcu
+INSERT INTO station_personnel (station_id, personnel_id)
+SELECT s.station_id, p.personnel_id FROM inspection_station s, personnel p
+WHERE s.station_name = 'Esenyurt Muayene İstasyonu' AND p.first_name IN ('Canan', 'Burcu');
+
+-- İvedik: Levent, Selin
+INSERT INTO station_personnel (station_id, personnel_id)
+SELECT s.station_id, p.personnel_id FROM inspection_station s, personnel p
+WHERE s.station_name = 'İvedik Muayene İstasyonu' AND p.first_name IN ('Levent', 'Selin');
+
+-- Gaziemir: Murat
+INSERT INTO station_personnel (station_id, personnel_id)
+SELECT s.station_id, p.personnel_id FROM inspection_station s, personnel p
+WHERE s.station_name = 'Gaziemir Muayene İstasyonu' AND p.first_name = 'Murat';
+
+-- ========================================================
+-- 6. ADIM: TEST PARAMETRELERİ
+-- ========================================================
+INSERT INTO test_parameter (test_name, unit, min_limit, max_limit) VALUES
+('Fren Kuvveti (Ön)', 'kN', 2.5, 8.0),
+('Fren Kuvveti (Arka)', 'kN', 1.5, 6.0),
+('El Freni Kuvveti', 'kN', 1.8, 5.0),
+('Fren Sapması (Ön)', '%', 0, 20),
+('Fren Sapması (Arka)', '%', 0, 30),
+('Far Yükseklik Ayarı (Kısa)', '%', -2.5, -0.5),
+('Lastik Diş Derinliği', 'mm', 1.6, 10.0),
+('Egzoz Emisyon (CO)', '%', 0, 3.5),
+('Egzoz Emisyon (Lambda)', '-', 0.97, 1.03),
+('Gürültü Seviyesi', 'dB', 0, 95);
+
+-- ========================================================
+-- 7. ADIM: KUSUR KATALOĞU
+-- ========================================================
+
+COMMIT;
+INSERT INTO defect_catalog (defect_code, description, severity) VALUES
+-- Fren Sistemi
+('1.1.3', 'Fren pedalı lastiği yok/aşınmış', 'HAFİF KUSUR'),
+('1.2.1', 'El freni tutmuyor', 'AĞIR KUSUR'),
+('1.4.3', 'Fren hortumları hasarlı/balon yapmış', 'EMNİYETSİZ'),
+('1.5.2', 'Fren balataları bitik', 'AĞIR KUSUR'),
+('1.8.1', 'Fren hidrolik seviyesi düşük', 'HAFİF KUSUR'),
+-- Direksiyon
+('2.1.1', 'Direksiyon simidinde aşırı boşluk', 'AĞIR KUSUR'),
+('2.3.2', 'Rot körükleri yırtık', 'HAFİF KUSUR'),
+-- Görüş
+('3.1.1', 'Ön camda çatlak (Görüş alanında)', 'AĞIR KUSUR'),
+('3.2.1', 'Dikiz aynası kırık/yok', 'AĞIR KUSUR'),
+('3.3.1', 'Silecek lastikleri yıpranmış', 'HAFİF KUSUR'),
+('3.4.1', 'Cam suyu çalışmıyor', 'HAFİF KUSUR'),
+-- Aydınlatma
+('4.1.2', 'Kısa farlar yanmıyor', 'AĞIR KUSUR'),
+('4.3.1', 'Fren lambaları yanmıyor', 'AĞIR KUSUR'),
+('4.4.2', 'Sinyal lambası camı kırık/rengi solmuş', 'HAFİF KUSUR'),
+('4.5.1', 'Plaka lambası yanmıyor', 'HAFİF KUSUR'),
+-- Yürüyen Aksam
+('5.2.1', 'Lastik diş derinliği sınırın altında (<1.6mm)', 'AĞIR KUSUR'),
+('5.2.2', 'Lastikte balon/yarık var', 'EMNİYETSİZ'),
+('5.3.2', 'Bijon eksik veya gevşek', 'AĞIR KUSUR'),
+-- Şasi ve Gövde
+('6.1.1', 'Şaside yüzeysel paslanma', 'HAFİF KUSUR'),
+('6.2.1', 'Egzoz delik/patlak', 'AĞIR KUSUR'),
+('6.3.1', 'Yakıt sızıntısı var', 'EMNİYETSİZ'),
+('6.5.1', 'Kapılar kapanmıyor/kilitlenmiyor', 'AĞIR KUSUR'),
+-- Donanım
+('7.1.1', 'Emniyet kemeri arızalı', 'AĞIR KUSUR'),
+('7.2.1', 'Korna çalışmıyor', 'HAFİF KUSUR'),
+('7.4.1', 'Yangın tüpü yok/tarihi geçmiş', 'HAFİF KUSUR'),
+('7.5.1', 'İlk yardım çantası yok', 'HAFİF KUSUR'),
+-- Motor
+('8.1.1', 'Motor yağ kaçırıyor', 'AĞIR KUSUR'),
+('8.2.1', 'Şasi numarası okunamıyor', 'HAFİF KUSUR'),
+('8.3.1', 'Akü sabitlemesi yok', 'AĞIR KUSUR');
+
+COMMIT;
